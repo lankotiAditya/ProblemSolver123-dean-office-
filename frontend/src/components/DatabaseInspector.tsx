@@ -1,3 +1,4 @@
+import { downloadApiFile } from "../api";
 import { useEffect, useRef, useState } from "react";
 import {
   Database,
@@ -132,7 +133,18 @@ export function DatabaseInspector({
                 {table?.count ?? 0} rows · {columns.length} columns
               </p>
             </div>
-            <a className="button outlined" href="/api/database/schema" download>
+            <a
+              className="button outlined"
+              href="/api/database/schema"
+              download
+              onClick={(event) => {
+                event.preventDefault();
+                void downloadApiFile(
+                  "/api/database/schema",
+                  "dean-office-schema.sql",
+                ).catch((e) => setError(e.message));
+              }}
+            >
               <Download size={14} />
               Schema SQL
             </a>

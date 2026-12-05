@@ -1,3 +1,4 @@
+import { apiResponse, downloadApiFile } from "../api";
 import { cloneElement, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode, ReactElement } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -174,7 +175,7 @@ export function OfficeDesk({
       url = "";
     setPreviewText("");
     setLocalError("");
-    void fetch(`/api/office/documents/${preview.id}`)
+    void apiResponse(`/api/office/documents/${preview.id}`)
       .then(async (res) => {
         if (!res.ok) throw Error("The document could not be opened.");
         const blob = await res.blob();
@@ -1320,6 +1321,13 @@ export function OfficeDesk({
             <a
               className="office-download"
               href={`/api/office/documents/${preview.id}`}
+              onClick={(event) => {
+                event.preventDefault();
+                void downloadApiFile(
+                  `/api/office/documents/${preview.id}`,
+                  preview.filename,
+                ).catch((e) => setLocalError(e.message));
+              }}
               download={preview.filename}
             >
               <Download size={16} /> Download original
