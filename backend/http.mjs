@@ -1,3 +1,5 @@
+import { openapi } from "./docs/openapi.mjs";
+import { documentationResponse } from "./docs/ui.mjs";
 import { serverConfig } from "./config.mjs";
 import { officeChange } from "./office.mjs";
 import { records, manageRecord } from "./records.mjs";
@@ -87,6 +89,9 @@ export function apiHandler(
           403,
         );
       if (req.method === "GET") {
+        if (url.pathname === "/api/openapi.json")
+          return json(res, 200, openapi);
+        if (await documentationResponse(url.pathname, res)) return;
         const documentMatch = url.pathname.match(
           /^\/api\/office\/documents\/(\d+)$/,
         );
