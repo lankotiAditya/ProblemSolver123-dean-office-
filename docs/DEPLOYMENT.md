@@ -6,7 +6,7 @@ GitHub stores the source and collaboration history. The Node server and shared S
 
 ## Render Blueprint
 
-1. Push this project's source files to the repository's `main` branch. Keep `render.yaml`, `.github/`, the SQL migrations and `public/assets/iiml-logo.webp` in the repository. Do not upload the ZIP as a single file.
+1. Push this project's source files to the repository's `main` branch. Keep `render.yaml`, `.github/`, the SQL migrations and `frontend/public/assets/iiml-logo.webp` in the repository. Do not upload the ZIP as a single file.
 2. Sign in at https://dashboard.render.com, choose **New → Blueprint**, connect GitHub and select the repository.
 3. Render detects `render.yaml`. Review the service and persistent-disk charges shown by Render before creating resources. The Blueprint uses a paid `starter` service and a 1 GB disk; it does not create a free, temporary database.
 4. Deploy. The build runs `npm ci --include=dev && npm run build`; startup runs `npm start`. The service binds to `0.0.0.0` on Render's `PORT`.
@@ -44,7 +44,7 @@ Open http://localhost:3001. An external host should terminate HTTPS and set its 
 
 ## Production bundle check
 
-After `npm run build`, run `npm run test:deployment`. It copies the production server, built frontend and required seed definitions into a temporary directory without node_modules, starts the server, registers a fictional request, restarts the process and verifies the record remains. This does not touch the live database. The GitHub workflow runs this check too. Docker image execution itself still requires a Docker installation.
+After `npm run build`, run `npm run test:deployment`. It copies the production server, built frontend and backend seed fixtures into a temporary directory without node_modules, starts the server, registers a fictional request, restarts the process and verifies the record remains. This does not touch the live database. The GitHub workflow runs this check too. Docker image execution itself still requires a Docker installation.
 
 ## Verify a deployment
 
