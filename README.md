@@ -10,6 +10,14 @@ For a shared live app, use the included **Render Blueprint** (`render.yaml`): co
 
 Follow [deployment instructions](docs/DEPLOYMENT.md) and [collaboration instructions](CONTRIBUTING.md). Pull requests and main pushes run build/backend checks in GitHub Actions. The project also includes a Dockerfile. Runtime databases, exports, recordings, secrets and generated files are excluded from Git.
 
+## Free shareable browser demo
+
+GitHub Pages publishes an interactive demo at `https://abhinav-datta.github.io/dean-office-demo/` after the **Publish free browser demo** workflow succeeds. It runs SQLite/WebAssembly in the visitor’s browser and reuses the same business rules as the Node server. Changes and demo attachments are stored in IndexedDB for that browser only; visitors do not share a database. The visible banner explains this and provides **Reset my demo**. Only freshly seeded fictional data is bundled—never the local working database.
+
+The free demo is published from the deployment fork `Abhinav-Datta/dean-office-demo`; the shared development repository remains unchanged in ownership. That deployment fork’s Settings → Pages must use **GitHub Actions** as the publishing source. The Pages workflow builds with `npm run build:pages -- --base /dean-office-demo/`. No Node host, Render account, card or paid disk is required. The normal `npm run dev`, `npm start` and Swagger API continue to use the actual Node backend. This browser demo does not expose a remote HTTP API; Swagger UI remains available with the full backend.
+
+Run `npm run test:pages` after the Pages build to verify approvals, uploads, faculty editing, browser persistence and visitor isolation with no API server.
+
 ## Swagger UI
 
 Open **http://127.0.0.1:5173/api/docs** during development, or **http://localhost:3001/api/docs** with the production server. The OpenAPI 3.0.3 specification is available at `/api/openapi.json` and can be downloaded from the docs page or imported into Postman.
