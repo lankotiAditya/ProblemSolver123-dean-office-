@@ -10,6 +10,34 @@ For a shared live app, use the included **Render Blueprint** (`render.yaml`): co
 
 Follow [deployment instructions](docs/DEPLOYMENT.md) and [collaboration instructions](CONTRIBUTING.md). Pull requests and main pushes run build/backend checks in GitHub Actions. The project also includes a Dockerfile. Runtime databases, exports, recordings, secrets and generated files are excluded from Git.
 
+## Project structure
+
+```text
+frontend/                  React UI, assets and frontend configuration
+  src/components/          Reusable screen components
+  src/styles/              Theme tokens and motion settings
+  public/assets/           Original supplied logo
+  index.html
+  vite.config.ts
+  tsconfig.json
+backend/                   Node API, SQLite and business rules
+  fixtures/demo-data.mjs    Fictional database seed data
+  migrations/              Numbered SQL migrations
+  http.mjs                 Production server entry point
+  db.mjs                   Database lifecycle and transactions
+tests/
+  backend/                 API and business-rule tests
+  browser/                 UI and accessibility checks
+  deployment/              Production bundle/restart check
+  helpers/                 Isolated test-server fixture
+scripts/                   Screenshot, recording and preview utilities
+docs/                      Deployment instructions
+.github/                   Collaboration templates and CI
+package.json               Shared dependencies and root-level commands
+```
+
+Run all npm commands from the repository root. The frontend builds into root `dist/`; the backend serves that build and the API together. Backend fixtures are independent of frontend code. Existing databases remain in root `database/` and are not moved or reseeded by this reorganization.
+
 ## Run
 
 Requires **Node.js 24 or newer** (uses built-in `node:sqlite`; no database service or account required).
@@ -77,7 +105,7 @@ npm run db:tables
 npm run db:export
 ```
 
-These create `artifacts/database-schema.md` and, with export, `artifacts/database-tables.json`. The SQL migration is in `server/migrations/001_schema.sql`. A consistent SQLite snapshot is also included at `artifacts/research-desk.sqlite`; the running app uses the separate live file in `database/`.
+These create `artifacts/database-schema.md` and, with export, `artifacts/database-tables.json`. The SQL migration is in `backend/migrations/001_schema.sql`. A consistent SQLite snapshot is also included at `artifacts/research-desk.sqlite`; the running app uses the separate live file in `database/`.
 
 The original 25 tables are `schema_migrations`, `institutions`, `departments`, `faculty`, `academic_terms`, `faculty_workloads`, `courses`, `teaching_assignments`, `rooms`, `timetable_sessions`, `research_stages`, `research_projects`, `project_members`, `publications`, `funding_agencies`, `grants`, `phd_scholars`, `leave_requests`, `approvals`, `deadlines`, `alerts`, `rebalance_plans`, `rebalance_moves`, `activity_log`, and `app_settings`.
 
@@ -146,28 +174,28 @@ Business-write bodies include `termId` and `expectedVersion`; the dashboard resp
 npm run build
 npm run test:backend
 npm run test:ui
-node scripts/persistence.mjs
-node scripts/records-ui.mjs
+node tests/browser/persistence.mjs
+node tests/browser/records-ui.mjs
 ```
 
 Backend tests cover schema integrity, seed counts, disk persistence, atomic mutations, term isolation, capacity checks, stale-write rejection, safe Undo, pagination and HTTP validation. Browser tests use an isolated temporary database, leaving your saved database untouched. They check the dashboard at 360, 390, 1024, 1440 and 1920 px in both themes. Persistence checks reload the browser, inspect all tables, test pagination and audit the inspector in light, dark and mobile layouts.
 
-Browser scripts use macOS Google Chrome by default; set `CHROME_PATH` for another Chromium executable. `node scripts/quality.mjs` collects automated WCAG A/AA results and a Chrome DevTools performance trace. `node scripts/record.mjs` records the motion demonstration; video recording needs `npx playwright install ffmpeg` once. Current test and screenshot artifacts are in `artifacts/`.
+Browser scripts use macOS Google Chrome by default; set `CHROME_PATH` for another Chromium executable. `node tests/browser/quality.mjs` collects automated WCAG A/AA results and a Chrome DevTools performance trace. `node scripts/record.mjs` records the motion demonstration; video recording needs `npx playwright install ffmpeg` once. Current test and screenshot artifacts are in `artifacts/`.
 
 ## Identity and code
 
-The exact user-supplied logo is in `public/assets/iiml-logo.webp`; it is displayed with `object-fit: contain` and is never cropped, stretched or recoloured. All colours and fonts remain **TEMP** stand-ins in `src/styles/tokens.css`. Google Fonts have system-font fallbacks.
+The exact user-supplied logo is in `frontend/public/assets/iiml-logo.webp`; it is displayed with `object-fit: contain` and is never cropped, stretched or recoloured. All colours and fonts remain **TEMP** stand-ins in `frontend/src/styles/tokens.css`. Google Fonts have system-font fallbacks.
 
-- `server/records.mjs`: validated record CRUD, linked-record handling and workload recalculation.
-- `src/components/RecordsManager.tsx`: faculty, course and project forms, search and deletion previews.
-- `server/db.mjs`: database lifecycle, read models, validation and transactional operations.
-- `server/http.mjs`: JSON API and local production server.
-- `server/vite-plugin.mjs`: same-origin API integration for Vite development/preview.
-- `server/seed.mjs`: fictional seed records, using the original `src/data.ts` seed definitions.
-- `src/api.ts`: typed browser API client.
-- `src/components/DatabaseInspector.tsx`: read-only table browser.
-- `src/styles/motion.ts`: shared timings, spring settings and graceful View Transitions handling.
-- `src/components/`: reusable dashboard surfaces and interactions.
+- `backend/records.mjs`: validated record CRUD, linked-record handling and workload recalculation.
+- `frontend/src/components/RecordsManager.tsx`: faculty, course and project forms, search and deletion previews.
+- `backend/db.mjs`: database lifecycle, read models, validation and transactional operations.
+- `backend/http.mjs`: JSON API and local production server.
+- `backend/vite-plugin.mjs`: same-origin API integration for Vite development/preview.
+- `backend/seed.mjs`: fictional seed records, using `backend/fixtures/demo-data.mjs`.
+- `frontend/src/api.ts`: typed browser API client.
+- `frontend/src/components/DatabaseInspector.tsx`: read-only table browser.
+- `frontend/src/styles/motion.ts`: shared timings, spring settings and graceful View Transitions handling.
+- `frontend/src/components/`: reusable dashboard surfaces and interactions.
 
 No extra product pages have been added. Publications, grants and scholar navigation opens the database inspector until dedicated screens are implemented.
 
@@ -175,6 +203,6 @@ Next screens: **Faculty capacity planner** and **Research approvals workspace**.
 
 ## Approval desk verification
 
-`npm run test:backend` runs 27 backend tests, including missing-proof gates, document replacement, signature gates, Director routing, seed-fund reservations and settlement, Undo, file roundtrips and stale revisions. `node scripts/office-ui.mjs` runs the approval browser flow plus 1440/1024/390 light/dark layout and accessibility checks. `node scripts/office-motion.mjs` captures a short motion walkthrough using a disposable database. Existing `npm run test:records` verifies faculty/course/project CRUD. Tests do not modify the live database. Screenshots and recording are under `artifacts/`.
+`npm run test:backend` runs 27 backend tests, including missing-proof gates, document replacement, signature gates, Director routing, seed-fund reservations and settlement, Undo, file roundtrips and stale revisions. `node tests/browser/office-ui.mjs` runs the approval browser flow plus 1440/1024/390 light/dark layout and accessibility checks. `node scripts/office-motion.mjs` captures a short motion walkthrough using a disposable database. Existing `npm run test:records` verifies faculty/course/project CRUD. Tests do not modify the live database. Screenshots and recording are under `artifacts/`.
 
 `node scripts/office-performance.mjs` records filtering, file selection and theme reveal in Chrome. The sampled run had median/p95 frame intervals of 16.7 ms and no intervals above 34 ms; this is a local headless sample, not a guarantee across devices. Open `artifacts/approval-performance-trace.json` in Chrome Performance to inspect it.
