@@ -1,0 +1,23 @@
+# This uses a paid service because the shared SQLite database needs a persistent disk.
+# Review Render's displayed charges before creating the Blueprint.
+services:
+  - type: web
+    name: dean-office-research
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_PATH
+        value: /var/data/research-desk.sqlite
+    disk:
+      name: dean-office-data
+      mountPath: /var/data
+      sizeGB: 1

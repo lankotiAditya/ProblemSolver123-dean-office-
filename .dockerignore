@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+database
+artifacts
+.research
+.superdesign
+.env
+.env.*
+*.zip
+*.tsbuildinfo

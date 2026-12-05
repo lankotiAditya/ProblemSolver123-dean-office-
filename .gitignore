@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.superdesign/tmp/
+artifacts/*.webm
+artifacts/trace.json
+artifacts/raw/
+*.tsbuildinfo
+database/*.sqlite*
+
+database/backups/
+
+.research/
+
+artifacts/office-video/
+artifacts/office-motion-raw/
+
+# Local data and generated exports never belong in the shared source repository.
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.zip
+.superdesign/
+artifacts/
+database/
+.deployment-checkout/
