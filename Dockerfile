@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --include=dev
 COPY frontend ./frontend
 COPY backend ./backend
+COPY scripts/prepare-swagger.mjs ./scripts/prepare-swagger.mjs
 RUN npm run build
 
 FROM node:24-bookworm-slim AS runtime

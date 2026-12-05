@@ -15,7 +15,13 @@
     "test:records": "node tests/browser/records-ui.mjs",
     "test:office": "node tests/browser/office-ui.mjs",
     "test:deployment": "node tests/deployment/smoke.mjs",
-    "test": "npm run test:backend"
+    "test": "npm run test:backend",
+    "docs:assets": "node scripts/prepare-swagger.mjs",
+    "predev": "npm run docs:assets",
+    "prebuild": "npm run docs:assets",
+    "prepreview": "npm run docs:assets",
+    "pretest:backend": "npm run docs:assets",
+    "test:swagger": "node tests/browser/swagger-ui.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.0.0",
@@ -24,6 +30,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.51.0",
     "@tailwindcss/vite": "^4.1.0",
@@ -31,6 +38,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.5.0",
     "prettier": "^3.10.1",
+    "swagger-ui-dist": "^5.36.0",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.8.3",
     "vite": "^6.3.0"

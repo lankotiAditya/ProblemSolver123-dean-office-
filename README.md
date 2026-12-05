@@ -10,6 +10,14 @@ For a shared live app, use the included **Render Blueprint** (`render.yaml`): co
 
 Follow [deployment instructions](docs/DEPLOYMENT.md) and [collaboration instructions](CONTRIBUTING.md). Pull requests and main pushes run build/backend checks in GitHub Actions. The project also includes a Dockerfile. Runtime databases, exports, recordings, secrets and generated files are excluded from Git.
 
+## Swagger UI
+
+Open **http://127.0.0.1:5173/api/docs** during development, or **http://localhost:3001/api/docs** with the production server. The OpenAPI 3.0.3 specification is available at `/api/openapi.json` and can be downloaded from the docs page or imported into Postman.
+
+The reference covers every business API route, grouped by workflow, with body schemas, examples, status codes and response models. **Try it out** calls the same-origin API and writes to that server’s database. First execute `GET /api/dashboard`; use `term.id` and `version` as `termId` and `expectedVersion`, then refresh after each change. Record CRUD also requires `recordsVersion` from `GET /api/records?term=1`. Office actions require valid documents, balances and current workflow stages; a 400/409 explains what must be fixed. Document uploads use **base64 JSON**, not multipart form data.
+
+Swagger UI is served locally from the pinned npm package, without a CDN or external validator. `npm run dev`, `npm run build`, `npm run preview` and backend tests prepare its assets automatically. After `npm ci`, run `npm run build` before `npm start`, as usual. Edit the contract in `backend/docs/openapi.mjs` and presentation in `backend/docs/ui.mjs`. Run `npm run test:swagger` after a build to verify rendering and executing a read in Chrome. The production bundle test also checks the docs and assets without node_modules.
+
 ## Project structure
 
 ```text
@@ -22,6 +30,7 @@ frontend/                  React UI, assets and frontend configuration
   tsconfig.json
 backend/                   Node API, SQLite and business rules
   fixtures/demo-data.mjs    Fictional database seed data
+  docs/                    OpenAPI contract and Swagger UI
   migrations/              Numbered SQL migrations
   http.mjs                 Production server entry point
   db.mjs                   Database lifecycle and transactions
@@ -203,6 +212,6 @@ Next screens: **Faculty capacity planner** and **Research approvals workspace**.
 
 ## Approval desk verification
 
-`npm run test:backend` runs 27 backend tests, including missing-proof gates, document replacement, signature gates, Director routing, seed-fund reservations and settlement, Undo, file roundtrips and stale revisions. `node tests/browser/office-ui.mjs` runs the approval browser flow plus 1440/1024/390 light/dark layout and accessibility checks. `node scripts/office-motion.mjs` captures a short motion walkthrough using a disposable database. Existing `npm run test:records` verifies faculty/course/project CRUD. Tests do not modify the live database. Screenshots and recording are under `artifacts/`.
+`npm run test:backend` runs 30 backend tests, including missing-proof gates, document replacement, signature gates, Director routing, seed-fund reservations and settlement, Undo, file roundtrips and stale revisions. `node tests/browser/office-ui.mjs` runs the approval browser flow plus 1440/1024/390 light/dark layout and accessibility checks. `node scripts/office-motion.mjs` captures a short motion walkthrough using a disposable database. Existing `npm run test:records` verifies faculty/course/project CRUD. Tests do not modify the live database. Screenshots and recording are under `artifacts/`.
 
 `node scripts/office-performance.mjs` records filtering, file selection and theme reveal in Chrome. The sampled run had median/p95 frame intervals of 16.7 ms and no intervals above 34 ms; this is a local headless sample, not a guarantee across devices. Open `artifacts/approval-performance-trace.json` in Chrome Performance to inspect it.
