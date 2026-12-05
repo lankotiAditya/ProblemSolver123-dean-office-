@@ -53,6 +53,16 @@ try {
   await cp(resolve("backend"), join(directory, "backend"), { recursive: true });
   await cp(resolve("package.json"), join(directory, "package.json"));
   await start();
+  const docs = await fetch(base + "/api/docs");
+  assert.equal(docs.status, 200);
+  assert.match(await docs.text(), /Swagger UI/);
+  const swaggerAsset = await fetch(base + "/api/docs/swagger-ui-bundle.js");
+  assert.equal(swaggerAsset.status, 200);
+  assert.ok((await swaggerAsset.text()).includes("SwaggerUIBundle"));
+  assert.equal(
+    (await (await fetch(base + "/api/openapi.json")).json()).openapi,
+    "3.0.3",
+  );
   const page = await fetch(base);
   assert.equal(page.status, 200);
   assert.match(await page.text(), /<div id="root"><\/div>/);
