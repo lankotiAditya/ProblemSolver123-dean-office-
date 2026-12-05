@@ -5,7 +5,7 @@ import { MotionConfig } from "framer-motion";
 import { Database } from "lucide-react";
 import { status } from "./data";
 import type { Faculty, Status } from "./data";
-import { api, RequestError } from "./api";
+import { api, RequestError, browserDemo } from "./api";
 import type { Dashboard } from "./api";
 import { Rail, TopBar } from "./components/Navigation";
 import { Headline, StatStrip } from "./components/Overview";
@@ -402,6 +402,36 @@ export default function App() {
       </a>
       <Rail navigate={navigate} />
       <main className="stage" aria-busy={busy}>
+        {browserDemo && (
+          <div
+            role="note"
+            style={{
+              padding: "12px 16px",
+              marginBottom: 16,
+              border: "1px solid var(--line)",
+              borderRadius: 8,
+              background: "var(--well)",
+              fontSize: 14,
+            }}
+          >
+            Free interactive demo · Changes are saved only in this browser, not
+            shared with other visitors.{" "}
+            <button
+              style={{ textDecoration: "underline", marginLeft: 8 }}
+              onClick={() => {
+                if (window.confirm("Reset this browser’s fictional demo data?"))
+                  void import("./demo/browser-api.mjs")
+                    .then(async (module) => {
+                      await module.resetDemo();
+                      location.reload();
+                    })
+                    .catch((error) => notify(error.message));
+              }}
+            >
+              Reset my demo
+            </button>
+          </div>
+        )}
         {busy && (
           <div className="saving-indicator" role="status">
             Saving to database…

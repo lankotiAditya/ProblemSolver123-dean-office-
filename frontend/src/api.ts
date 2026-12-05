@@ -74,10 +74,29 @@ export class RequestError extends Error {
     this.status = status;
   }
 }
+export const browserDemo = import.meta.env.VITE_BROWSER_DEMO === "true";
+export async function apiResponse(
+  path: string,
+  init?: RequestInit,
+): Promise<Response> {
+  if (browserDemo)
+    return (await import("./demo/browser-api.mjs")).browserResponse(path, init);
+  return fetch(path, init);
+}
+export async function downloadApiFile(path: string, filename: string) {
+  const response = await apiResponse(path);
+  if (!response.ok) throw new Error("The file could not be downloaded.");
+  const url = URL.createObjectURL(await response.blob());
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
 export async function api<T>(path: string, data?: unknown): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, {
+    response = await apiResponse(path, {
       method: data === undefined ? "GET" : "POST",
       headers: data === undefined ? {} : { "Content-Type": "application/json" },
       body: data === undefined ? undefined : JSON.stringify(data),
