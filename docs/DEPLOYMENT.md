@@ -1,4 +1,9 @@
-# Publish the full app from GitHub
+# Publish the app from GitHub
+
+## Free GitHub Pages demo (recommended for sharing)
+
+The public deployment fork is `Abhinav-Datta/dean-office-demo`. The Pages workflow runs only in that fork, so it does not attempt to change the shared repository owner’s hosting settings. Set the fork’s repository Settings → Pages → Source to **GitHub Actions**. The `pages.yml` workflow builds the browser demo and publishes the link. No hosting signup or installation is required for viewers. SQLite runs in each visitor’s browser; records and uploads are isolated per browser and persist in IndexedDB until browser data is cleared or the visitor uses Reset my demo. The regular Node backend and its Swagger UI remain available for development; the static demo has no hosted API or shared server database.
+
 
 Repository: https://github.com/lankotiAditya/ProblemSolver123-dean-office-
 
