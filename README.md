@@ -6,7 +6,7 @@ A React + Vite + TypeScript dashboard backed by a local Node API and SQLite data
 
 Source repository: [lankotiAditya/ProblemSolver123-dean-office-](https://github.com/lankotiAditya/ProblemSolver123-dean-office-).
 
-For a shared live app, use the included **Render Blueprint** (`render.yaml`): connect the repository in Render → New → Blueprint, review its paid service/disk costs, and deploy. It hosts the frontend, Node API and persistent SQLite database together. The `onrender.com` URL is issued after deployment. GitHub Pages cannot host the database/API. No live deployment URL is bundled with the source.
+For a shared live app, use the included **Render Blueprint** (`render.yaml`): connect the repository in Render → New → Blueprint, select the Free plan with no disk, and deploy. It hosts the frontend and Node API together with a temporary demo SQLite database. Free instances sleep when idle; all records and uploaded demo files reset on a sleep, restart or deployment. The `onrender.com` URL is issued after deployment. GitHub Pages cannot host the database/API. No live deployment URL is bundled with the source.
 
 Follow [deployment instructions](docs/DEPLOYMENT.md) and [collaboration instructions](CONTRIBUTING.md). Pull requests and main pushes run build/backend checks in GitHub Actions. The project also includes a Dockerfile. Runtime databases, exports, recordings, secrets and generated files are excluded from Git.
 
